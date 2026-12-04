@@ -32,6 +32,7 @@ if ingredients_List:
 
     for fruit_chosen in ingredients_List:
         ingredients_string += fruit_chosen + ' '
+    smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
     sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
 # Submit order button
@@ -54,7 +55,7 @@ if time_to_insert:
 
     else:
         st.warning("Please enter your name and choose ingredients.")
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
+
 
 
 
