@@ -5,14 +5,11 @@ from snowflake.snowpark.functions import col
 
 # Write directly to the app
 st.title(":cup_with_straw: Customise Your Smoothie! :cup_with_straw:")
-
 st.write("Choose the fruits you want in your custom Smoothie!")
-
 # Get the current credentials
 # session = get_active_session()
 cnx = st.connection("snowflake")
 session = cnx.session()
-
 # Enter name
 name_on_order = st.text_input("Name on Smoothie:")
 st.write("The name on your Smoothie will be:", name_on_order)
@@ -45,7 +42,6 @@ if time_to_insert:
         INSERT INTO smoothies.public.orders (ingredients, name_on_order)
         VALUES (?, ?)
         """
-
         session.sql(
             my_insert_stmt,
             params=[ingredients_string.strip(), name_on_order]
