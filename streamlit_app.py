@@ -3,7 +3,7 @@ import streamlit as st
 
 from snowflake.snowpark.functions import col
 import requests  
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
+
 
 # Write directly to the app
 st.title(":cup_with_straw: Customise Your Smoothie! :cup_with_straw:")
@@ -54,8 +54,7 @@ if time_to_insert:
 
     else:
         st.warning("Please enter your name and choose ingredients.")
-
-
+smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
 
 
 
