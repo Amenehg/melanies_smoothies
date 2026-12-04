@@ -2,6 +2,8 @@
 import streamlit as st
 
 from snowflake.snowpark.functions import col
+import requests  
+smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
 
 # Write directly to the app
 st.title(":cup_with_straw: Customise Your Smoothie! :cup_with_straw:")
@@ -30,6 +32,7 @@ if ingredients_List:
 
     for fruit_chosen in ingredients_List:
         ingredients_string += fruit_chosen + ' '
+    sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
 # Submit order button
 time_to_insert = st.button("Submit Order")
@@ -52,14 +55,9 @@ if time_to_insert:
     else:
         st.warning("Please enter your name and choose ingredients.")
 
-# New section to display smoothiefroot nutrition information
-import requests  
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
-#st.text(smoothiefroot_response.json())
-sf_df = st.dataframe(
-    data=smoothiefroot_response.json(),
-    use_container_width=True
-)
+
+
+
 
 
 
