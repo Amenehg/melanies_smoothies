@@ -10,7 +10,7 @@ st.title(":cup_with_straw: Customise Your Smoothie! :cup_with_straw:")
 st.write("Choose the fruits you want in your custom Smoothie!")
 
 # Get the current credentials
-session = get_active_session()
+# session = get_active_session()
 
 # Enter name
 name_on_order = st.text_input("Name on Smoothie:")
