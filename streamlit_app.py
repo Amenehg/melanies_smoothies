@@ -56,3 +56,8 @@ if time_to_insert:
     else:
         st.warning("Please enter your name and choose ingredients.")
 
+# New section to display smoothiefroot nutrition information
+import requests  
+smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
+st.text(smoothiefroot_response)
+
