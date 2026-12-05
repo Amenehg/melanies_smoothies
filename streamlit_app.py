@@ -52,7 +52,7 @@ time_to_insert = st.button("Submit Order")
 
 if time_to_insert:
 
-    if name_on_order and ingredients_List:
+    if name_on_order and ingredients_list:
 
         my_insert_stmt = """
         INSERT INTO smoothies.public.orders (ingredients, name_on_order)
